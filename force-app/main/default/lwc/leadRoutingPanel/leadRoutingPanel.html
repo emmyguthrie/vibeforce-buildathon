@@ -1,0 +1,57 @@
+<template>
+    <article class="slds-card">
+        <div class="slds-card__header slds-grid">
+            <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                <div class="slds-media__figure">
+                    <lightning-icon icon-name="standard:lead" size="small" alternative-text="Lead"></lightning-icon>
+                </div>
+                <div class="slds-media__body">
+                    <h2 class="slds-card__header-title">
+                        <span class="slds-text-heading_small">Lead Routing Dashboard</span>
+                    </h2>
+                    <p class="slds-text-body_small slds-m-top_xx-small">
+                        Routed leads appear here after the Lead Routing flow updates status.
+                    </p>
+                </div>
+            </header>
+            <div class="slds-no-flex">
+                <lightning-button-icon
+                    icon-name="utility:refresh"
+                    alternative-text="Refresh"
+                    title="Refresh"
+                    onclick={handleRefresh}
+                    disabled={loading}
+                ></lightning-button-icon>
+                <template lwc:if={loading}>
+                    <lightning-spinner alternative-text="Loading" size="small" class="slds-m-left_x-small"></lightning-spinner>
+                </template>
+            </div>
+        </div>
+        <div class="slds-card__body slds-card__body_inner">
+            <template lwc:if={error}>
+                <div class="slds-text-color_error slds-p-around_small" role="alert">
+                    {errorMessage}
+                </div>
+            </template>
+            <template lwc:elseif={hasLeads}>
+                <lightning-datatable
+                    key-field="Id"
+                    data={leads}
+                    columns={columns}
+                    hide-checkbox-column
+                ></lightning-datatable>
+            </template>
+            <template lwc:elseif={showEmptyState}>
+                <div class="slds-illustration slds-illustration_small slds-p-vertical_large slds-text-align_center">
+                    <lightning-icon icon-name="utility:lead" size="large" alternative-text="No routed leads"></lightning-icon>
+                    <p class="slds-text-body_regular slds-m-top_small">No routed leads yet.</p>
+                </div>
+            </template>
+        </div>
+        <footer class="slds-card__footer">
+            <p class="slds-text-body_small slds-text-color_weak">
+                Showing up to 50 most recent routed leads.
+            </p>
+        </footer>
+    </article>
+</template>
